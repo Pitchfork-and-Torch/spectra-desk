@@ -1,7 +1,7 @@
 # Spectra Desk
 
 <p align="center">
-  <img src="docs/assets/spectra-v10-infographic.png" alt="Spectra Desk v10.0.2 Room stays clear - claim ledger, corroboration matrix, human LOCK, private chat for PDFs, 898 operator tools, free Windows app" width="100%" />
+  <img src="docs/assets/spectra-v10-infographic.png" alt="Spectra Desk v10.0.3 Room stays clear - claim ledger, corroboration matrix, human LOCK, private chat for PDFs, 898 operator tools, free Windows app" width="100%" />
 </p>
 
 <p align="center">
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-10.0.2%20Channel-7c3aed?style=flat-square" />
+  <img alt="version" src="https://img.shields.io/badge/version-10.0.3-7c3aed?style=flat-square" />
   <img alt="stack" src="https://img.shields.io/badge/stack-React%2019%20%7C%20Hono%20%7C%20Electron%2043-22d3ee?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-139%20unit-22c55e?style=flat-square" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-148%20unit-22c55e?style=flat-square" />
   <img alt="sources" src="https://img.shields.io/badge/sources-public%20only-cyan?style=flat-square" />
 </p>
 
@@ -90,7 +90,7 @@ Bing/Google unwrap · first-name collision filter · LinkedIn professional pivot
 |---------|-------------|
 | **Anchor disambiguation** | Username, email, domain anchors with explainable score breakdown |
 | **Homonym filtering** | Entertainment / fandom / first-name collisions excluded when anchors don't match |
-| **Query multiplication** | Modes: `full` (24) · `fast` (12) · `validation` (8) |
+| **Query multiplication** | Modes: `full` (28) · `fast` (12) · `validation` (8) · `custom` (name, email, username) |
 | **Parallel + cached search** | Concurrent HTTP stack + Playwright · 24h query cache · retry/backoff |
 | **Username probe grid** | GitHub, Reddit, HN, Keybase, Dev.to + Sherlock-scale HTTP sites |
 | **Identity Workbench** | Confirm TARGET, exclude/merge candidates (UI + MCP) |
@@ -127,7 +127,7 @@ npm run package:release
 npm run smoke:packaged
 ```
 
-GitHub release **v10.0.2** attaches `Spectra-Desk-Setup-9.0.0.exe`, `Spectra-Desk-Portable-9.0.0-win64.zip`, and `SHA256SUMS.txt`. Those files are still the hashed unsigned 9.0.0 Corroborate build. Source channel is 10.0.2. Win64. Windows 10 / 11. macOS and Linux are not shipped.
+The published Windows files are still `Spectra-Desk-Setup-9.0.0.exe`, `Spectra-Desk-Portable-9.0.0-win64.zip`, and `SHA256SUMS.txt`. Those bytes are the hashed unsigned 9.0.0 Corroborate build. Source is 10.0.3. Win64. Windows 10 / 11. macOS and Linux are not shipped.
 
 The standalone exe and the portable zip stay free. No license key. No account. A paid Telegram room is a separate operated service (`docs/v10/CHANNEL.md`). It does not gate this download.
 
@@ -195,7 +195,7 @@ curl -N -X POST http://localhost:3847/api/investigate/stream \
 ## Testing
 
 ```bash
-npm test --prefix server          # 133 unit tests
+npm test --prefix server          # 148 unit tests
 npm run test:smoke --prefix server
 npm run validate --prefix server  # 6 ground-truth fixtures
 ```
@@ -257,5 +257,5 @@ MIT. See [LICENSE](LICENSE). Support: GitHub Issues only.
 ---
 
 <p align="center">
-  <sub>Pitchfork-and-Torch · Spectra Desk v10.0.2 Channel · installer 9.0.0 · MIT · free · spectradesk.jonbailey.xyz</sub>
+  <sub>Pitchfork-and-Torch · Spectra Desk v10.0.3 · installer 9.0.0 · MIT · free · spectradesk.jonbailey.xyz</sub>
 </p>

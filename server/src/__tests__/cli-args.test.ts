@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizeInvestigationInput, parseCliFlags, resolveQueryMode } from "../lib/cli-args.js";
+import { parseInvestigateBody } from "../lib/validate-subject.js";
 
 describe("parseCliFlags", () => {
   it("parses --key=value without separate tokens", () => {
@@ -39,5 +40,11 @@ describe("normalizeInvestigationInput", () => {
 describe("resolveQueryMode", () => {
   it("respects explicit mode over env", () => {
     expect(resolveQueryMode({ mode: "fast" })).toBe("fast");
+  });
+
+  it("accepts custom search depth from the desk form", () => {
+    const parsed = parseInvestigateBody({ firstName: "Jane", mode: "custom" });
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) expect(parsed.data.mode).toBe("custom");
   });
 });

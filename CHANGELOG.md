@@ -1,5 +1,18 @@
 # Changelog
 
+## v10.0.3 Clearer desk (2026-12-10)
+
+### Fixed
+- Custom search depth from the intake form is accepted. With no family list, it stays on name, email, and username, the same set the query plan shows.
+- Progress text that showed broken characters now uses plain ASCII.
+- Full mode is described as 28 queries, which is the cap the desk already uses.
+- A rejected run shows the server message instead of a generic connection error.
+- The header names the cases folder without printing a raw Windows environment variable.
+- Toolkit fields have names a screen reader can read. Narrow windows wrap the header so the export buttons stay on screen.
+- Same-major library pins moved to ip-address 10.7.7, qs 6.17.2, undici 7.30.5 (and 6.29.2 where a tool still needs undici 6), and fast-uri 3.1.9.
+
+The published Windows setup file remains the hashed unsigned 9.0.0 build.
+
 ## v10.0.2 Room stays clear (2026-10-11)
 
 Source channel and the features infographic print 10.0.2.

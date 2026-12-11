@@ -100,9 +100,9 @@ const subjectSchema = {
   website: z.string().optional(),
   notes: z.string().optional(),
   mode: z
-    .enum(["full", "fast", "validation"])
+    .enum(["full", "fast", "validation", "custom"])
     .optional()
-    .describe("Query mode: full (24), fast (12), validation (8)"),
+    .describe("Query mode: full (28), fast (12), validation (8), custom (name, email, and username unless families are set)"),
 };
 
 server.tool(

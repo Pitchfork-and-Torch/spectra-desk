@@ -1,9 +1,14 @@
 {
   "name": "spectra-desk",
-  "version": "10.0.2",
+  "version": "10.0.3",
   "private": true,
   "description": "Single-fire OSINT report delivery for researchers - public sources, fully sourced, archived",
   "license": "MIT",
+  "homepage": "https://spectradesk.jonbailey.xyz/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pitchfork-and-Torch/spectra-desk.git"
+  },
   "scripts": {
     "install:all": "npm install --prefix server && npm install --prefix client && npm install --prefix desktop",
     "build": "npm run build --prefix server && npm run build --prefix client",

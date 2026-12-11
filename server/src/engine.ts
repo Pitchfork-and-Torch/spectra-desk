@@ -121,11 +121,19 @@ export class SpectraEngine {
     const subject = parseSubject(enriched);
     const id = `spectra-${uuid().slice(0, 8)}`;
     const createdAt = new Date().toISOString();
+    const listedFamilies = String(raw.families || "")
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
 
     const report: OsintReport = {
       id,
       subject,
-      queryFamilies: (raw.families || "").split(",").map((part) => part.trim()).filter(Boolean),
+      queryFamilies: listedFamilies.length > 0
+        ? listedFamilies
+        : queryMode === "custom"
+          ? ["name", "email", "username"]
+          : [],
       createdAt,
       status: "running",
       disambiguation: {
@@ -211,7 +219,7 @@ export class SpectraEngine {
 
     try {
       if (!isRefine && referencePhotoInput) {
-        progress("init", 2, "Saving investigator reference photoâ€¦");
+        progress("init", 2, "Saving investigator reference photo...");
         const saved = await saveReferencePhoto(this.archive.caseDir(id), referencePhotoInput);
         if (saved) {
           report.referencePhoto = {
@@ -228,7 +236,7 @@ export class SpectraEngine {
               type: "portrait",
               title: "Investigator reference photo",
               url: "reference://upload",
-              excerpt: `${saved.width}Ã - ${saved.height} Â· ${saved.bytes} bytes Â· SHA ${saved.hash.slice(0, 12)}`,
+              excerpt: `${saved.width} x ${saved.height} | ${saved.bytes} bytes | SHA ${saved.hash.slice(0, 12)}`,
             }),
           );
         }
@@ -316,7 +324,7 @@ export class SpectraEngine {
           if (intel) {
             report.domainIntel = intel;
             if (flags.deepDomainCrawl) {
-              progress("domain", 15, `Deep profiling ${intel.domain} (robots-aware crawl)â€¦`);
+              progress("domain", 15, `Deep profiling ${intel.domain} (robots-aware crawl)...`);
               siteFp = await profileWebsite(intel.domain, flags);
               intel.extractedLinks = siteFp.allExternalLinks
                 .filter((l) => l.platform)
@@ -350,7 +358,7 @@ export class SpectraEngine {
                 const key = `${sp.platform}:${sp.username.toLowerCase()}`;
                 if (!probeMap.has(key)) probeMap.set(key, sp);
               }
-              progress("domain", 16, "Resolving X/Twitter profiles from brand & handle signalsâ€¦");
+              progress("domain", 16, "Resolving X/Twitter profiles from brand & handle signals...");
               const xProbes = await discoverXAccounts(subject, siteFp);
               for (const xp of xProbes) {
                 const key = `${xp.platform}:${xp.username.toLowerCase()}`;
@@ -367,7 +375,7 @@ export class SpectraEngine {
               }
               report.usernameProbes = [...probeMap.values()];
 
-              progress("wikipedia", 17, "Wikipedia homonym filter (disambiguated query)â€¦");
+              progress("wikipedia", 17, "Wikipedia homonym filter (disambiguated query)...");
               const wikiRaw = await searchWikipedia(wikipediaSearchQuery(subject, siteFp), queryMode === "fast" ? 4 : 6);
               const { relevant, excluded } = filterWikipediaResults(subject, wikiRaw, siteFp);
               report.wikipedia = relevant;
@@ -378,7 +386,7 @@ export class SpectraEngine {
                 );
               }
             } else if (!siteFp && queryMode !== "fast") {
-              progress("wikipedia", 12, "Querying Wikipedia APIâ€¦");
+              progress("wikipedia", 12, "Querying Wikipedia API...");
               const wikiRaw = await searchWikipedia(wikipediaSearchQuery(subject), 5);
               const { relevant, excluded } = filterWikipediaResults(subject, wikiRaw);
               report.wikipedia = relevant;
@@ -1172,7 +1180,7 @@ export class SpectraEngine {
         log.info("engine", "v9 exports skipped", { error: String(err) });
       }
       try {
-        progress("export", 98, "Generating PDF dossierâ€¦");
+        progress("export", 98, "Generating PDF dossier...");
         const pdf = await generateReportPdfFromCase(this.archive.caseDir(id), id, report.exportFilename);
         if (pdf) report.pdfFilename = pdf;
       } catch (err) {

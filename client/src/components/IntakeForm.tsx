@@ -95,10 +95,10 @@ export default function IntakeForm({ onSubmit, disabled }: Props) {
         >
           <option value="fast">Fast - capped at 12 (default)</option>
           <option value="full">Full - capped at 28</option>
-          <option value="custom">Custom - families you leave on</option>
+          <option value="custom">Custom - name, email, and username</option>
           <option value="validation">Quick - 8 queries (smoke)</option>
         </select>
-        <p className="text-[10px] text-slate-600 mt-1">Fast is the default. Show the plan before you spend it.</p>
+        <p className="text-[10px] text-slate-400 mt-1">Fast is the default. Show the plan before you spend it.</p>
         <button
           type="button"
           className="mt-2 text-xs px-3 py-1.5 rounded-lg border border-cyan-400/30 text-cyan-200"
@@ -150,7 +150,7 @@ export default function IntakeForm({ onSubmit, disabled }: Props) {
           </label>
           <label className="block">
             <span className="text-xs text-slate-500 uppercase tracking-wider">Reference photo (optional)</span>
-            <p className="text-[10px] text-slate-600 mb-1">Upload a known photo for visual matching - stored locally in case file only.</p>
+            <p className="text-[10px] text-slate-400 mb-1">Upload a known photo for visual matching - stored locally in case file only.</p>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -186,7 +186,7 @@ export default function IntakeForm({ onSubmit, disabled }: Props) {
         {disabled ? "Investigating..." : "⚡ Generate OSINT Report"}
       </button>
 
-      <p className="text-[10px] text-slate-600 text-center">
+      <p className="text-[10px] text-slate-400 text-center">
         Public index search only · Evidence archived with SHA-256 hashes
       </p>
     </form>

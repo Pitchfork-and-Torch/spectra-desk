@@ -25,7 +25,7 @@ function readAppVersion(): string {
   } catch {
     /* fall through */
   }
-  return "10.0.2";
+  return "10.0.3";
 }
 const APP_VERSION = readAppVersion();
 const DEFAULT_PORT = 3847;

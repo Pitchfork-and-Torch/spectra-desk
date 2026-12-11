@@ -2,7 +2,7 @@
 
 > The public web, as a brief.
 
-- Version: source 10.0.2 Channel. Windows installer files remain the hashed 9.0.0 Corroborate build.
+- Version: source 10.0.3. Windows installer files remain the hashed 9.0.0 Corroborate build.
 - Site: https://spectradesk.jonbailey.xyz/
 - License: MIT
 - Platform: Windows 10 / 11, 64-bit
@@ -17,7 +17,7 @@ Not legal proof of identity. Not a login bypass. Not a private-data broker. Not 
 
 ## Install
 
-GitHub release v10.0.2 attaches Spectra-Desk-Setup-9.0.0.exe and Spectra-Desk-Portable-9.0.0-win64.zip with SHA256SUMS.txt. Those bytes are still the hashed unsigned 9.0.0 Corroborate build. If those asset URLs are not HTTP 200, the site download page says so and does not pretend the files exist.
+The published Windows files are still Spectra-Desk-Setup-9.0.0.exe and Spectra-Desk-Portable-9.0.0-win64.zip with SHA256SUMS.txt. Those bytes are the hashed unsigned 9.0.0 Corroborate build. Source is 10.0.3. If those asset URLs are not HTTP 200, the site download page says so and does not pretend the files exist.
 
 ## Agent surface
 
