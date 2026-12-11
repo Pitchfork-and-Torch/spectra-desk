@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { scoreMultiSignal } from "../modules/multi-signal-scorer.js";
-import { QUERY_CAPS, buildSearchQueries } from "../modules/query-multiply.js";
+import { QUERY_CAPS, buildSearchQueries, queryFamily } from "../modules/query-multiply.js";
 import { redactPreset } from "../modules/redactor.js";
 import { applyHumanLock, attachCorroborate, merkleRoot } from "../v9/corroborate.js";
 import { buildDemoReport, seedDemo } from "../v9/cases.js";
@@ -78,6 +78,21 @@ describe("v9 corroborate", () => {
       employer: "Example Archive",
     });
     expect(plan.count).toBeLessThanOrEqual(12);
+    const customSubject = {
+      firstName: "Avery",
+      lastName: "Quill",
+      email: "a@example.invalid",
+      username: "averyquill-demo",
+      employer: "Example Archive",
+    };
+    const customQueries = buildSearchQueries(customSubject, "custom", ["name", "email", "username"]);
+    const customPlan = describeQueryPlan({ ...customSubject, mode: "custom" });
+    expect(customPlan.mode).toBe("custom");
+    expect(customPlan.count).toBe(customQueries.length);
+    expect(customQueries.length).toBeLessThanOrEqual(QUERY_CAPS.custom);
+    for (const query of customQueries) {
+      expect(["name", "email", "username"]).toContain(queryFamily(query));
+    }
     const counsel = redactPreset("Reach ada@example.com or 415-555-0130. SSN 123-45-6789.", "counsel");
     expect(counsel.redacted).not.toContain("ada@example.com");
     expect(counsel.redacted).not.toContain("123-45-6789");

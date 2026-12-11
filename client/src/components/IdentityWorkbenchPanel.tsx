@@ -205,7 +205,7 @@ export default function IdentityWorkbenchPanel({ reportId, workbench, portraits 
                       <img
                         key={t!.id}
                         src={t!.dataUri || t!.imageUrl}
-                        alt=""
+                        alt={p.displayName ? `${p.displayName} photo` : "Candidate photo"}
                         className="w-10 h-10 rounded-lg object-cover border border-white/10"
                       />
                     ))}

@@ -18,7 +18,7 @@ export const subjectInputSchema = z.object({
   employer: z.string().max(200).optional(),
   website: z.string().max(300).optional(),
   notes: z.string().max(2000).optional(),
-  mode: z.enum(["full", "fast", "validation"]).optional(),
+  mode: z.enum(["full", "fast", "validation", "custom"]).optional(),
   referencePhoto: z.string().max(7_000_000).optional(),
 });
 

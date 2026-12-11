@@ -192,7 +192,7 @@ export default function App() {
     fetch("/api/health")
       .then((res) => res.json())
       .then((data: { version?: string; toolkitCount?: number; port?: number }) => {
-        setHealthLine(`v${data.version || SPECTRA_VERSION} · tools ${data.toolkitCount ?? "?"} · cases %USERPROFILE%\\.spectra-desk`);
+        setHealthLine(`v${data.version || SPECTRA_VERSION} · tools ${data.toolkitCount ?? "?"} · cases in .spectra-desk`);
       })
       .catch(() => setHealthLine("Health unreachable"));
   }, []);
@@ -211,7 +211,16 @@ export default function App() {
     });
 
     if (!res.ok || !res.body) {
-      setError("Failed to connect to Spectra API");
+      let message = res.ok ? "The Spectra API returned an empty response." : "Failed to connect to Spectra API";
+      if (!res.ok) {
+        try {
+          const body = (await res.json()) as { error?: string };
+          if (body?.error) message = body.error;
+        } catch {
+          /* keep the fallback */
+        }
+      }
+      setError(message);
       setPhase("idle");
       return;
     }
@@ -293,7 +302,7 @@ export default function App() {
     <div className="app-shell grid-bg">
       <ToolkitPanel />
       <header className="app-header">
-        <div className="px-5 py-3 flex items-center justify-between gap-4">
+        <div className="app-header__row px-5 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <SpectraLogo size={36} />
             <div className="min-w-0">

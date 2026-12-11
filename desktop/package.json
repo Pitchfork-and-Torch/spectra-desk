@@ -1,6 +1,6 @@
 {
   "name": "spectra-desk-desktop",
-  "version": "10.0.2",
+  "version": "10.0.3",
   "private": true,
   "description": "Spectra Desk by Pitchfork-and-Torch",
   "main": "dist/main.js",
@@ -29,22 +29,22 @@
     "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "electron@43.7.9": true
+    "electron@43.9.2": true
   },
   "overrides": {
     "@electron/get": {
-      "undici": "7.29.1"
+      "undici": "7.30.5"
     },
     "@xmldom/xmldom": "0.8.15",
     "brace-expansion@1": "1.1.21",
     "brace-expansion@2": "2.1.7",
     "brace-expansion@5": "5.0.12",
-    "fast-uri": "3.1.8",
+    "fast-uri": "3.1.9",
     "js-yaml": "4.3.2",
     "http-cache-semantics": "4.3.0",
     "tar": "7.5.22",
     "node-gyp": {
-      "undici": "6.28.1"
+      "undici": "6.29.2"
     }
   }
 }

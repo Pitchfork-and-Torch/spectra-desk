@@ -23,4 +23,9 @@ describe("version lockstep", () => {
     const src = readFileSync(path.join(root, "client/src/version.ts"), "utf8");
     expect(src).toContain(`"${SPECTRA_VERSION}"`);
   });
+
+  it("desktop fallback matches engine", () => {
+    const src = readFileSync(path.join(root, "desktop/src/main.ts"), "utf8");
+    expect(src).toContain(`return "${SPECTRA_VERSION}"`);
+  });
 });

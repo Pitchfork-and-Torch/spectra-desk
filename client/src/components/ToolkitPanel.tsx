@@ -238,8 +238,9 @@ export default function ToolkitPanel() {
                   value={indicator}
                   onChange={(e) => setIndicator(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && void runResolve()}
+                  aria-label="Indicator to resolve"
                   placeholder="Email, phone, domain, username, name, IP, IBAN..."
-                  className="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/50"
+                  className="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-500/50"
                 />
                 <button
                   type="button"
@@ -286,7 +287,7 @@ export default function ToolkitPanel() {
                         key={l.toolId + l.url}
                         className="flex items-start gap-2 p-2 rounded-lg bg-white/[0.03] border border-white/5 hover:border-cyan-500/20"
                       >
-                        <span className="text-[10px] uppercase tracking-wide text-slate-600 w-24 shrink-0 pt-0.5">
+                        <span className="text-[10px] uppercase tracking-wide text-slate-400 w-24 shrink-0 pt-0.5">
                           {l.category}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -316,7 +317,7 @@ export default function ToolkitPanel() {
                       </li>
                     ))}
                   </ul>
-                  {pack.attribution && <p className="text-[10px] text-slate-600">{pack.attribution}</p>}
+                  {pack.attribution && <p className="text-[10px] text-slate-400">{pack.attribution}</p>}
                 </div>
               )}
             </>
@@ -331,6 +332,7 @@ export default function ToolkitPanel() {
                 value={redactIn}
                 onChange={(e) => setRedactIn(e.target.value)}
                 rows={5}
+                aria-label="Notes to redact"
                 placeholder="Paste case notes containing emails, phones, names..."
                 className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm text-white font-mono"
               />
@@ -352,6 +354,7 @@ export default function ToolkitPanel() {
                     readOnly
                     value={redactOut}
                     rows={5}
+                    aria-label="Redacted text"
                     className="w-full px-3 py-2 rounded-xl bg-black/40 border border-emerald-500/20 text-sm text-emerald-200/90 font-mono"
                   />
                   <p className="text-[10px] text-slate-500">{redactMap.length} placeholders in map</p>
@@ -359,6 +362,7 @@ export default function ToolkitPanel() {
                     value={restoreIn}
                     onChange={(e) => setRestoreIn(e.target.value)}
                     rows={3}
+                    aria-label="Text to restore"
                     placeholder="Paste AI output with [EMAIL_1] placeholders to restore..."
                     className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm text-white font-mono"
                   />
@@ -374,6 +378,7 @@ export default function ToolkitPanel() {
                       readOnly
                       value={restoreOut}
                       rows={4}
+                      aria-label="Restored text"
                       className="w-full px-3 py-2 rounded-xl bg-black/40 border border-violet-500/20 text-sm text-violet-100 font-mono"
                     />
                   )}
@@ -389,6 +394,7 @@ export default function ToolkitPanel() {
                 <input
                   value={ibanIn}
                   onChange={(e) => setIbanIn(e.target.value)}
+                  aria-label="IBAN to check"
                   placeholder="GB82 WEST 1234 5698 7654 32"
                   className="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm text-white font-mono"
                 />
